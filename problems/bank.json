@@ -1,0 +1,169 @@
+{
+  "problems": [
+    {
+      "id": "twitter",
+      "name": "Design Twitter",
+      "description": "Design a social media platform similar to Twitter where users can post short messages (tweets), follow other users, and see a timeline of tweets from people they follow.",
+      "functional_requirements": [
+        "Post tweets (text, up to 280 characters)",
+        "Follow/unfollow users",
+        "Home timeline (tweets from followed users)",
+        "User profile and tweet history",
+        "Like and retweet functionality"
+      ],
+      "scale_hints": "500M total users, 200M DAU, 500M tweets/day, read-heavy (100:1 read/write ratio)"
+    },
+    {
+      "id": "url-shortener",
+      "name": "Design URL Shortener (TinyURL)",
+      "description": "Design a URL shortening service like TinyURL or bit.ly that takes long URLs and creates short, unique aliases that redirect to the original URL.",
+      "functional_requirements": [
+        "Shorten a long URL to a short URL",
+        "Redirect short URL to original URL",
+        "Custom short URLs (optional)",
+        "Link expiration",
+        "Analytics (click counts, referrers)"
+      ],
+      "scale_hints": "100M URLs created/day, 10B redirects/day, 99.9% availability, <100ms redirect latency"
+    },
+    {
+      "id": "rate-limiter",
+      "name": "Design a Rate Limiter",
+      "description": "Design a distributed rate limiting system that can throttle requests based on various criteria (user ID, IP address, API endpoint) to protect services from abuse.",
+      "functional_requirements": [
+        "Limit requests per user/IP/endpoint",
+        "Multiple rate limiting strategies (fixed window, sliding window, token bucket)",
+        "Distributed across multiple servers",
+        "Return appropriate headers (remaining quota, retry-after)",
+        "Different limits for different API tiers"
+      ],
+      "scale_hints": "10M requests/second, <1ms decision latency, highly available, consistent across data centers"
+    },
+    {
+      "id": "notification-system",
+      "name": "Design a Notification System",
+      "description": "Design a notification system that can send notifications across multiple channels (push, email, SMS, in-app) with support for user preferences and delivery guarantees.",
+      "functional_requirements": [
+        "Send notifications via multiple channels",
+        "User notification preferences",
+        "Priority levels (urgent, normal, low)",
+        "Rate limiting per user",
+        "Delivery tracking and retry logic",
+        "Template management"
+      ],
+      "scale_hints": "1B notifications/day, support 100M users, delivery within seconds for high priority, eventual delivery guarantee"
+    },
+    {
+      "id": "chat-app",
+      "name": "Design a Chat Application (WhatsApp)",
+      "description": "Design a real-time messaging application like WhatsApp that supports 1:1 messaging, group chats, online presence, and message delivery status.",
+      "functional_requirements": [
+        "1:1 messaging",
+        "Group chats (up to 256 members)",
+        "Message delivery status (sent, delivered, read)",
+        "Online/offline presence",
+        "Message history and search",
+        "Media sharing (images, videos)"
+      ],
+      "scale_hints": "2B users, 100B messages/day, real-time delivery (<100ms), offline message sync"
+    },
+    {
+      "id": "video-streaming",
+      "name": "Design a Video Streaming Platform (YouTube)",
+      "description": "Design a video streaming platform like YouTube that allows users to upload, process, and stream videos to millions of concurrent viewers.",
+      "functional_requirements": [
+        "Video upload and processing",
+        "Adaptive bitrate streaming",
+        "Video recommendations",
+        "Search functionality",
+        "Comments and likes",
+        "Channel subscriptions"
+      ],
+      "scale_hints": "2B users, 500 hours of video uploaded/minute, 1B hours watched/day, global CDN, 99.99% availability"
+    },
+    {
+      "id": "search-engine",
+      "name": "Design a Web Search Engine",
+      "description": "Design a web search engine that can crawl the web, index content, and return relevant results for user queries in real-time.",
+      "functional_requirements": [
+        "Web crawling and indexing",
+        "Full-text search with relevance ranking",
+        "Autocomplete suggestions",
+        "Search filters (date, type, region)",
+        "Personalized results",
+        "Spell correction"
+      ],
+      "scale_hints": "10B web pages indexed, 100K queries/second, <200ms query latency, fresh index (<24h for important pages)"
+    },
+    {
+      "id": "payment-system",
+      "name": "Design a Payment System",
+      "description": "Design a payment processing system that can handle transactions between users, merchants, and banks with high reliability and security.",
+      "functional_requirements": [
+        "Process payments (credit card, bank transfer, wallet)",
+        "Transaction history",
+        "Fraud detection",
+        "Refunds and chargebacks",
+        "Multi-currency support",
+        "Merchant settlement"
+      ],
+      "scale_hints": "10M transactions/day, 99.999% availability, strong consistency, PCI compliance, <2s transaction time"
+    },
+    {
+      "id": "uber",
+      "name": "Design Uber/Ride-Sharing",
+      "description": "Design a ride-sharing platform like Uber that matches riders with nearby drivers, handles real-time location tracking, and manages trip lifecycle.",
+      "functional_requirements": [
+        "Rider requests a ride",
+        "Match with nearby drivers",
+        "Real-time location tracking",
+        "ETA calculation",
+        "Fare calculation and payment",
+        "Driver and rider ratings"
+      ],
+      "scale_hints": "100M users, 20M rides/day, real-time matching (<30s), location updates every 4s, global coverage"
+    },
+    {
+      "id": "ticketmaster",
+      "name": "Design Ticketmaster (Event Ticketing)",
+      "description": "Design an event ticketing system like Ticketmaster that handles high-demand ticket sales with seat selection and prevents overselling.",
+      "functional_requirements": [
+        "Browse events and venues",
+        "Seat selection with real-time availability",
+        "Shopping cart and checkout",
+        "Prevent double-booking",
+        "Handle flash sales (high concurrency)",
+        "Ticket transfer and resale"
+      ],
+      "scale_hints": "50M users, 100K concurrent users during flash sales, <1s seat lock, zero overselling, handle 10K requests/second spikes"
+    },
+    {
+      "id": "google-docs",
+      "name": "Design Google Docs (Collaborative Editor)",
+      "description": "Design a real-time collaborative document editing system like Google Docs where multiple users can edit the same document simultaneously.",
+      "functional_requirements": [
+        "Real-time collaborative editing",
+        "Conflict resolution (multiple cursors)",
+        "Document versioning and history",
+        "Comments and suggestions",
+        "Access control and sharing",
+        "Offline editing with sync"
+      ],
+      "scale_hints": "1B documents, 100 concurrent editors per doc, <50ms sync latency, no lost edits, 99.9% availability"
+    },
+    {
+      "id": "instagram",
+      "name": "Design Instagram (Photo Sharing)",
+      "description": "Design a photo and video sharing social network like Instagram with feeds, stories, and direct messaging.",
+      "functional_requirements": [
+        "Upload photos and videos with filters",
+        "Follow users and view feed",
+        "Stories (24-hour content)",
+        "Like, comment, and share",
+        "Direct messaging",
+        "Explore/discover page"
+      ],
+      "scale_hints": "2B users, 500M DAU, 100M photos/day, 99.9% availability, <200ms feed load time"
+    }
+  ]
+}

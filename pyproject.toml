@@ -1,0 +1,17 @@
+[project]
+name = "system-design-interviewer"
+version = "0.1.0"
+description = "AI-powered system design interview practice tool"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "websockets",
+    "openai-whisper",
+    "anthropic",
+    "elevenlabs",
+    "python-dotenv",
+]
+
+[tool.uv]
+dev-dependencies = []

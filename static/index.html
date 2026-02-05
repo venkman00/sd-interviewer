@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Design Interview Practice</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Panel: Canvas -->
+        <div class="canvas-panel">
+            <div id="tldraw-container"></div>
+        </div>
+
+        <!-- Right Panel: Controls & Chat -->
+        <div class="sidebar">
+            <!-- Interview Controls -->
+            <div class="controls-section">
+                <h2>Interview Setup</h2>
+
+                <div class="form-group">
+                    <label for="problem-select">Problem</label>
+                    <select id="problem-select">
+                        <option value="">Loading problems...</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="custom-problem-group" style="display: none;">
+                    <label for="custom-problem">Custom Problem Description</label>
+                    <textarea id="custom-problem" rows="3" placeholder="Describe your system design problem..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="seniority-select">Target Level</label>
+                    <select id="seniority-select">
+                        <option value="mid">Mid-Level (IC3/IC4)</option>
+                        <option value="senior" selected>Senior (IC5)</option>
+                        <option value="staff">Staff+ (IC6+)</option>
+                    </select>
+                </div>
+
+                <div class="timer-display" id="timer">45:00</div>
+
+                <div class="button-group">
+                    <button id="start-btn" class="btn btn-primary">Start Interview</button>
+                    <button id="end-btn" class="btn btn-danger" disabled>End Interview</button>
+                </div>
+            </div>
+
+            <!-- Recording Controls -->
+            <div class="recording-section" id="recording-section" style="display: none;">
+                <div class="recording-status">
+                    <div class="recording-indicator" id="recording-indicator"></div>
+                    <span id="recording-status-text">Click to speak</span>
+                </div>
+                <button id="record-btn" class="btn btn-record">
+                    <span class="mic-icon">🎤</span>
+                    Hold to Talk
+                </button>
+            </div>
+
+            <!-- Chat/Transcript -->
+            <div class="chat-section">
+                <h3>Conversation</h3>
+                <div id="chat-container"></div>
+            </div>
+
+            <!-- Evaluation (hidden until end) -->
+            <div class="evaluation-section" id="evaluation-section" style="display: none;">
+                <h3>Evaluation</h3>
+                <div id="evaluation-content"></div>
+                <button id="export-btn" class="btn btn-secondary">Export Results</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio element for AI voice -->
+    <audio id="ai-audio" style="display: none;"></audio>
+
+    <!-- tldraw -->
+    <script type="importmap">
+    {
+        "imports": {
+            "tldraw": "https://unpkg.com/tldraw@2.4.0/dist/browser/tldraw.js"
+        }
+    }
+    </script>
+    <link rel="stylesheet" href="https://unpkg.com/tldraw@2.4.0/tldraw.css">
+
+    <script src="/static/canvas.js" type="module"></script>
+    <script src="/static/app.js" type="module"></script>
+</body>
+</html>
